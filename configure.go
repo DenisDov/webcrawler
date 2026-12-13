@@ -15,7 +15,6 @@ type config struct {
 	maxPages           int
 }
 
-// We insert a placeholder PageData to mark it as visited; it'll be replaced later.
 func (cfg *config) addPageVisit(normalizedURL string) (shouldVisit bool) {
 	cfg.mu.Lock()
 	defer cfg.mu.Unlock()
@@ -31,7 +30,6 @@ func (cfg *config) addPageVisit(normalizedURL string) (shouldVisit bool) {
 	return true
 }
 
-// setPageData safely stores the final PageData for a URL.
 func (cfg *config) setPageData(normalizedURL string, data PageData) {
 	cfg.mu.Lock()
 	defer cfg.mu.Unlock()
